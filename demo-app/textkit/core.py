@@ -1,4 +1,5 @@
 """Core text helpers. Pure functions, standard library only."""
+import math
 import re
 import unicodedata
 
@@ -20,3 +21,17 @@ def slugify(text: str) -> str:
 def word_count(text: str) -> int:
     """Count words. Contractions and hyphenated words count as one word."""
     return len(_WORD_RE.findall(text))
+
+
+def reading_stats(text: str) -> dict:
+    """Return words, non-whitespace characters, sentences and minutes at 200 wpm."""
+    words = word_count(text)
+    characters = sum(1 for char in text if not char.isspace())
+    sentences = sum(1 for chunk in re.split(r"[.!?]", text) if _WORD_RE.search(chunk))
+    reading_minutes = math.ceil(words / 200) if words else 0
+    return {
+        "words": words,
+        "characters": characters,
+        "sentences": sentences,
+        "reading_minutes": reading_minutes,
+    }

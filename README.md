@@ -6,7 +6,7 @@ An Obsidian project board where two AI agents, running on the free and open-sour
 - **Agent 1 · builder** (Hermes profile `builder`): writes the plan, then codes in its own git worktree, runs tests and opens a PR.
 - **Agent 2 · reviewer** (Hermes profile `reviewer`): reads the PR diff, runs the tests, comments on the PR, and approves or sends the task back.
 - **Dispatcher** (`scripts/dispatch.py`): watches the board and starts the right Hermes profile for each stage. Agents write their work straight into the task note, so nothing is copy-pasted between apps.
-- **Cost:** $0. Hermes (MIT), Obsidian, the Kanban plugin, Git, GitHub and `gh` are free, and the models come from the OpenRouter free tier.
+- **Cost:** $0. Hermes (MIT), Obsidian, the Kanban plugin, Git, GitHub and `gh` are free, and the models come from the Nous Portal free tier built into Hermes.
 
 ```mermaid
 flowchart LR
@@ -73,17 +73,13 @@ bash scripts/setup_repo.sh     # git init, first commit, creates github.com/<you
 ```
 The builder opens its PRs against this repo's `main`, so this step has to happen before the first real run.
 
-### 3. Free model key
-1. Sign in at https://openrouter.ai. No card is needed.
-2. Go to **Keys → Create key** and copy the `sk-or-...` value.
+### 3. Free model
+Hermes installs with the **Nous Portal free tier** already selected, so no API key is needed. (Optional: OpenRouter's free models work too. Create a key at openrouter.ai → Keys and add it per profile, see step 5.)
 
-### 4. Connect Hermes to the free model
+### 4. Check Hermes
 ```bash
-hermes config set OPENROUTER_API_KEY sk-or-...your-key...
-hermes model             # choose OpenRouter, then a model whose name ends in ":free" (or "openrouter/free")
 hermes chat -Q -q "Reply with exactly: hello from hermes"
 ```
-If the last command prints a reply, Hermes works.
 
 ### 5. Create the two agents
 ```bash
@@ -93,6 +89,9 @@ hermes -p builder  chat -Q -q "Reply with exactly: RESULT: PLANNED"
 hermes -p reviewer chat -Q -q "Reply with exactly: RESULT: APPROVE"
 ```
 The script clones your working default profile (model and key) into `builder` and `reviewer`, copies in each `SOUL.md`, and points the bundled `obsidian` skill at the vault.
+
+If an agent reports "No API key found for provider 'openrouter'", run `hermes -p builder model` (or `-p reviewer`) and pick **Nous · free tier**. You may need to approve a one-time login link in the browser.
+To put one agent on OpenRouter instead: `echo "OPENROUTER_API_KEY=sk-or-..." >> ~/.hermes/profiles/builder/.env`, then `hermes -p builder model` → OpenRouter → a `:free` model.
 
 Then check everything at once (`--live` sends one tiny request to each agent):
 ```bash
@@ -153,7 +152,7 @@ Every agent run is saved under `vault/Runs/TASK-001/` with its prompt, command a
 | Task note | `vault/Tasks/*.md` | Single source of truth. Frontmatter holds status, assignee, PR, rounds. Body holds spec, plan, build notes, review and activity log. |
 | Board | `vault/Board.md` | Generated from the notes. The Kanban plugin renders it. |
 | Dispatcher | `scripts/dispatch.py` | Every 20 s it applies allowed card drags, picks the next task and runs `hermes -p <profile> --yolo chat -Q -s obsidian -q "<prompt>"`, reads the final `RESULT:` line, and moves the card. |
-| Hermes profiles | `~/.hermes/profiles/{builder,reviewer}` | Separate agents, each with its own SOUL.md, memory and sessions. Both use free OpenRouter models. |
+| Hermes profiles | `~/.hermes/profiles/{builder,reviewer}` | Separate agents, each with its own SOUL.md, memory and sessions. Both use the free Nous Portal tier. |
 | Prompts | `prompts/*.md` | Tell the agent which note section to fill and which `RESULT:` tokens it may return. |
 | Git worktree | `.worktrees/TASK-xxx` | Isolated checkout per task, so the agent never changes the main checkout or the vault. |
 | GitHub | PR + comments | Where the builder hands off to the reviewer, and the reviewer to the human. |
@@ -164,7 +163,7 @@ Every agent run is saved under `vault/Runs/TASK-001/` with its prompt, command a
 | Item | Cost |
 |---|---|
 | Hermes Agent (MIT, open source) | $0 |
-| Models: OpenRouter free tier | $0 |
+| Models: Nous Portal free tier (built into Hermes) | $0 |
 | Obsidian + Kanban community plugin | $0 |
 | Git, GitHub (public repo), GitHub CLI | $0 |
 | Python standard library (no pip packages) | $0 |

@@ -6,7 +6,6 @@ kanban-plugin: basic
 
 ## To do
 
-- [ ] [[TASK-001|TASK-001 · Add reading stats to textkit]] · @builder
 
 
 ## Planning (builder)
@@ -31,6 +30,7 @@ kanban-plugin: basic
 
 ## Done
 
+- [x] [[TASK-001|TASK-001 · Add reading stats to textkit]] · [PR #1](https://github.com/mufarooq4/agent-board/pull/1) · review round 1
 
 
 ## Blocked

@@ -43,6 +43,10 @@
   .shot .ph { text-align: center; color: #8a95a8; padding: 20px; border: 2px dashed #c3cbd8; border-radius: 10px; margin: 14px; flex: 1; align-self: stretch;
               display: flex; flex-direction: column; justify-content: center; }
   .shot .ph b { color: #0f1b2d; font-family: Consolas, monospace; font-size: 15px; }
+  .stack { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+  .stack .shot.strip { flex: 0 0 2.05in; height: auto; }
+  .stack .shot.strip.tall { flex: 0 0 2.5in; }
+  .stack .shot.fill { flex: 1; height: auto; }
   .shot figcaption { font-size: 13.5px; color: #4a586d; margin-top: 7px; }
   .pill { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #e8f7f2; color: #0b6e58; margin-right: 6px; }
   .pill.h { background: #fdf0d8; color: #8a5a06; }
@@ -82,7 +86,7 @@
     <div class="card teal"><div class="big">1</div><h3>Obsidian board</h3><p class="muted">Kanban with 8 lanes. Each task is a markdown note, and its <code>status</code> field decides its lane.</p></div>
     <div class="card teal"><div class="big">2</div><h3>Hermes agents</h3><p class="muted"><b>builder</b> plans, codes and opens the PR. <b>reviewer</b> checks the diff and runs the tests.</p></div>
     <div class="card teal"><div class="big">1</div><h3>Real task, end to end</h3><p class="muted">TASK-001 went To do → Planning → Building → AI review → Human review → Done.</p></div>
-    <div class="card teal"><div class="big">$0</div><h3>Free tools only</h3><p class="muted">Hermes (MIT), OpenRouter free models, Obsidian, GitHub, Python stdlib.</p></div>
+    <div class="card teal"><div class="big">$0</div><h3>Free tools only</h3><p class="muted">Hermes (MIT) with its built-in Nous free tier, Obsidian, GitHub, Python stdlib.</p></div>
   </div>
   <div class="card">
     <h3>How the brief's points are met</h3>
@@ -118,7 +122,7 @@
       <li>Reads the agent's final <code>RESULT:</code> line and moves the card</li></ul></div>
     <div class="card"><h3>Hermes harness</h3><ul>
       <li>Two profiles: <code>builder</code>, <code>reviewer</code></li>
-      <li>Free model via OpenRouter</li>
+      <li>Free model: Nous Portal free tier, built into Hermes</li>
       <li>Tools: file, terminal, <code>git</code>, <code>gh</code>, bundled <code>obsidian</code> skill</li></ul></div>
   </div>
   <p class="muted" style="margin-top:16px">Design choice: the dispatcher only owns the state machine. The agents do the work and write it into the note, which keeps the flow predictable even with small free models.</p>
@@ -199,9 +203,9 @@ hermes -p reviewer --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/revie
 <section class="slide"><div class="bar"></div>
   <div class="kicker">Task journey · TASK-001 "Add reading stats to textkit"</div>
   <h2>1 · To do → 2 · Planning</h2>
-  <div class="grid2">
-    <figure class="shot" data-src="screenshots/03-planning.png" data-hint="Board: TASK-001 in Planning with '⏳ builder working'"><figcaption>The dispatcher assigns the card to @builder and starts the plan step</figcaption></figure>
-    <figure class="shot" data-src="screenshots/04-plan-written.png" data-hint="TASK-001 note: Plan + Open questions filled by builder"><figcaption>The builder writes the plan and open questions straight into the note</figcaption></figure>
+  <div class="stack">
+    <figure class="shot strip" data-src="screenshots/03-planning.png" data-hint="Board: TASK-001 in Planning with '⏳ builder working'"><figcaption>The dispatcher assigns the card to @builder and starts the plan step</figcaption></figure>
+    <figure class="shot fill" data-src="screenshots/04-plan-written.png" data-hint="TASK-001 note: Plan + Open questions filled by builder"><figcaption>The builder writes the plan and open questions straight into the note</figcaption></figure>
   </div>
   <div class="foot"><span>Agent project board · Umar Farooq</span><span>7</span></div>
 </section>
@@ -210,9 +214,9 @@ hermes -p reviewer --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/revie
 <section class="slide"><div class="bar"></div>
   <div class="kicker">Task journey · TASK-001</div>
   <h2>3 · Building → pull request</h2>
-  <div class="grid2">
-    <figure class="shot" data-src="screenshots/05-building.png" data-hint="Board: TASK-001 in Building (builder working)"><figcaption>The builder codes in an isolated git worktree and runs the unit tests</figcaption></figure>
-    <figure class="shot" data-src="screenshots/06-github-pr.png" data-hint="GitHub: the PR the builder opened (Files changed tab)"><figcaption>The PR opened by the agent: <span data-k="pr_url"></span></figcaption></figure>
+  <div class="stack">
+    <figure class="shot strip" data-src="screenshots/05-building.png" data-hint="Board: TASK-001 in Building (builder working)"><figcaption>The builder codes in an isolated git worktree and runs the unit tests</figcaption></figure>
+    <figure class="shot fill" data-src="screenshots/06-github-pr.png" data-hint="GitHub: the PR the builder opened (Files changed tab)"><figcaption>The PR opened by the agent: <span data-k="pr_url"></span></figcaption></figure>
   </div>
   <div class="foot"><span>Agent project board · Umar Farooq</span><span>8</span></div>
 </section>
@@ -221,9 +225,9 @@ hermes -p reviewer --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/revie
 <section class="slide"><div class="bar"></div>
   <div class="kicker">Task journey · TASK-001</div>
   <h2>4 · AI review by a second agent</h2>
-  <div class="grid2">
-    <figure class="shot" data-src="screenshots/07-ai-review.png" data-hint="Board: TASK-001 in AI review (reviewer working)"><figcaption>The card moves to the reviewer with no human step in between</figcaption></figure>
-    <figure class="shot" data-src="screenshots/08-review-comment.png" data-hint="Reviewer's comment on the GitHub PR (or the Review section in the note)"><figcaption>Reviewer verdict: <b data-k="review_verdict"></b> · review rounds: <span data-k="review_rounds"></span></figcaption></figure>
+  <div class="stack">
+    <figure class="shot strip" data-src="screenshots/07-ai-review.png" data-hint="Board: TASK-001 in AI review (reviewer working)"><figcaption>The card moves to the reviewer with no human step in between</figcaption></figure>
+    <figure class="shot fill" data-src="screenshots/08-review-comment.png" data-hint="Reviewer's comment on the GitHub PR (or the Review section in the note)"><figcaption>Reviewer verdict: <b data-k="review_verdict"></b> · review rounds: <span data-k="review_rounds"></span></figcaption></figure>
   </div>
   <div class="foot"><span>Agent project board · Umar Farooq</span><span>9</span></div>
 </section>
@@ -232,9 +236,9 @@ hermes -p reviewer --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/revie
 <section class="slide"><div class="bar"></div>
   <div class="kicker">Task journey · TASK-001</div>
   <h2>5 · Human review → 6 · Done</h2>
-  <div class="grid2">
-    <figure class="shot" data-src="screenshots/09-human-review.png" data-hint="Board: TASK-001 in Human review, PR link on the card"><figcaption>Ready for a human: plan, build notes, review and PR are all in one note</figcaption></figure>
-    <figure class="shot" data-src="screenshots/10-done.png" data-hint="Board: TASK-001 in Done after merging the PR"><figcaption>After the PR is merged, the dispatcher sees it on GitHub and moves the card to Done</figcaption></figure>
+  <div class="stack">
+    <figure class="shot strip" data-src="screenshots/09-human-review.png" data-hint="Board: TASK-001 in Human review, PR link on the card"><figcaption>Ready for a human: plan, build notes, review and PR are all in one note</figcaption></figure>
+    <figure class="shot strip tall" data-src="screenshots/10-done.png" data-hint="Board: TASK-001 in Done after merging the PR"><figcaption>After the PR is merged, the dispatcher sees it on GitHub and moves the card to Done</figcaption></figure>
   </div>
   <div class="foot"><span>Agent project board · Umar Farooq</span><span>10</span></div>
 </section>
@@ -277,14 +281,14 @@ hermes -p reviewer --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/revie
     <table>
       <tr><th>Tool</th><th>Used for</th><th>Cost</th></tr>
       <tr><td>Hermes Agent (Nous Research, MIT)</td><td>Agent harness, two profiles</td><td>$0</td></tr>
-      <tr><td>OpenRouter free models</td><td>LLM inference for both agents</td><td>$0</td></tr>
+      <tr><td>Nous Portal free tier (built into Hermes)</td><td>LLM inference for both agents</td><td>$0</td></tr>
       <tr><td>Obsidian + Kanban plugin</td><td>The board and task notes</td><td>$0</td></tr>
       <tr><td>Git, GitHub, GitHub CLI</td><td>Branches, PRs, review comments</td><td>$0</td></tr>
       <tr><td>Python 3 standard library</td><td>Dispatcher, board sync, demo app</td><td>$0</td></tr>
       <tr><td>WSL2 (Ubuntu) on Windows 11</td><td>Runtime</td><td>$0</td></tr>
     </table>
     <div class="card"><h3>Limits I designed around</h3><ul>
-      <li>The OpenRouter free tier caps daily requests, so I kept the task small, capped each run at 40 turns and used mock mode for testing.</li>
+      <li>Free model tiers cap requests, so I kept the task small, capped each run at 40 turns and used mock mode for testing. Each profile can be moved to a different free provider (e.g. OpenRouter) to split the quota.</li>
       <li>Small free models drift, so each prompt names the exact note section to fill and the exact <code>RESULT:</code> tokens to return.</li>
       <li>If an agent forgets to open the PR, the dispatcher opens it from the agent's commit.</li></ul></div>
   </div>
@@ -299,8 +303,8 @@ hermes -p reviewer --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/revie
     <pre>git clone <span data-k="repo_url"></span>
 cd agent-board
 bash scripts/setup_wsl.sh            # git, gh, python3, Hermes
-hermes config set OPENROUTER_API_KEY sk-or-...
-hermes model                          # pick a :free model
+hermes -p builder model               # Nous free tier (default)
+hermes -p reviewer model              # or any other free provider
 bash scripts/install_profiles.sh      # builder + reviewer
 bash scripts/doctor.sh                # checks everything
 python3 scripts/dispatch.py           # start the board</pre>

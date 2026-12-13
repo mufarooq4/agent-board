@@ -6,7 +6,7 @@
 import argparse
 import sys
 
-from .core import slugify, word_count
+from .core import reading_stats, slugify, word_count
 
 
 def main(argv=None) -> int:
@@ -19,11 +19,20 @@ def main(argv=None) -> int:
     p_words = sub.add_parser("words", help="count words")
     p_words.add_argument("text")
 
+    p_stats = sub.add_parser("stats", help="count words, characters, sentences and reading minutes")
+    p_stats.add_argument("text", nargs="?", default="")
+
     args = parser.parse_args(argv)
     if args.command == "slug":
         print(slugify(args.text))
     elif args.command == "words":
         print(word_count(args.text))
+    elif args.command == "stats":
+        stats = reading_stats(args.text)
+        print(f"words: {stats['words']}")
+        print(f"characters: {stats['characters']}")
+        print(f"sentences: {stats['sentences']}")
+        print(f"reading_minutes: {stats['reading_minutes']}")
     return 0
 
 

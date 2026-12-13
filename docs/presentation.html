@@ -75,7 +75,7 @@
   <h1>An agent project board<br>on Obsidian + Hermes</h1>
   <div class="sub">One shared board. Two Hermes agents, a builder and a reviewer, take a real task from rough spec to a reviewed pull request, and a human gives the final sign-off. Built only with free tools, total cost $0.</div>
   <div class="meta"><b>Muhammad Umar Farooq</b> · BSc Computer Engineering, GIKI<br>
-    13 December 2026 · Repo: <span data-k="repo_url"></span></div>
+    13 December 2026 · Repo: <span data-k="repo_url"></span><br>Live board: https://mufarooq4.github.io/agent-board/</div>
 </section>
 
 <!-- 2 · What I built -->
@@ -304,17 +304,17 @@ hermes -p reviewer --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/revie
 cd agent-board
 bash scripts/setup_wsl.sh            # git, gh, python3, Hermes
 hermes -p builder model               # Nous free tier (default)
-hermes -p reviewer model              # or any other free provider
+hermes -p reviewer model              # any free provider
 bash scripts/install_profiles.sh      # builder + reviewer
 bash scripts/doctor.sh                # checks everything
 python3 scripts/dispatch.py           # start the board</pre>
     <div class="card"><h3>What I would add next</h3><ul>
       <li>A specialist "user-feedback" agent that the builder can tag in from the Needs-input lane</li>
       <li>Run several builders in parallel on separate tasks, each in its own worktree</li>
-      <li>Publish the vault with Quartz on GitHub Pages for a read-only live board</li>
+      <li>Two-way web board: let humans answer questions and approve from the hosted page, not only in Obsidian</li>
       <li>Per-agent model routing: a bigger free model for building, a fast one for review</li></ul></div>
   </div>
-  <p class="muted" style="margin-top:18px">Full setup steps, troubleshooting and architecture notes are in the README.</p>
+  <p class="muted" style="margin-top:18px">Hosted read-only board (GitHub Pages, rebuilt by a GitHub Action on every push): <b>https://mufarooq4.github.io/agent-board/</b><br>Full setup steps, troubleshooting and architecture notes are in the README.</p>
   <div class="foot"><span>Agent project board · Umar Farooq</span><span>14</span></div>
 </section>
 

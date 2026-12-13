@@ -4,3 +4,4 @@ __pycache__/
 vault/.obsidian/workspace*.json
 vault/.obsidian/cache
 .env
+site/

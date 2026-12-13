@@ -179,5 +179,11 @@ Every agent run is saved under `vault/Runs/TASK-001/` with its prompt, command a
 | `git worktree add failed` | `git worktree prune`, then delete `.worktrees/TASK-xxx` and let the dispatcher retry. |
 | Board doesn't refresh | `python3 scripts/sync_board.py`, or close and reopen `Board.md`. |
 
-## Optional: hosted link
-Publish the vault for free with Quartz on GitHub Pages: https://quartz.jzhao.xyz
+## Hosted board (GitHub Pages)
+Live, read-only copy of the board: **https://mufarooq4.github.io/agent-board/**
+
+`scripts/export_site.py` turns the vault into a static site (board, task notes, run transcripts, agent notes, presentation). `.github/workflows/pages.yml` runs it and deploys to GitHub Pages on every push to `main`, so the hosted board updates whenever the board state is pushed. Preview locally:
+```bash
+python3 scripts/export_site.py && python3 -m http.server -d site 8000
+```
+One-time setup: `gh auth refresh -s workflow` (lets git push workflow files), then `gh api -X POST repos/<you>/agent-board/pages -f build_type=workflow`.

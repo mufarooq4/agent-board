@@ -1,0 +1,12 @@
+{
+  "hermes_bin": "hermes",
+  "global_args": ["--yolo"],
+  "chat_args": ["-Q", "--max-turns", "40"],
+  "skills": ["obsidian"],
+  "env": {"HERMES_YOLO_MODE": "1"},
+  "profiles": {"builder": "builder", "reviewer": "reviewer"},
+  "base_branch": "main",
+  "poll_seconds": 20,
+  "max_review_rounds": 2,
+  "agent_timeout_seconds": 1500
+}

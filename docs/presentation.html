@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent project board · Muhammad Umar Farooq</title>
+<script src="deck-data.js"></script>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #d9dde5; }
+  body { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; color: #0f1b2d; }
+  .slide { width: 13.333in; height: 7.5in; margin: 0 auto 24px; background: #fff; position: relative; overflow: hidden;
+           padding: 0.55in 0.7in 0.5in; page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+  @media print { html, body { background: #fff; } .slide { margin: 0; } }
+  .kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #0e8f73; font-weight: 600; margin-bottom: 6px; }
+  h1 { font-size: 40px; line-height: 1.12; margin: 0 0 12px; font-weight: 700; }
+  h2 { font-size: 30px; line-height: 1.15; margin: 0 0 18px; font-weight: 700; }
+  h3 { font-size: 18px; margin: 0 0 8px; }
+  p, li, td, th { font-size: 16.5px; line-height: 1.5; }
+  ul { margin: 0; padding-left: 20px; } li { margin-bottom: 6px; }
+  .foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.22in; display: flex; justify-content: space-between;
+          font-size: 11.5px; color: #7a8597; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: #0e8f73; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; flex: 1; min-height: 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .side { display: grid; grid-template-columns: 1.55fr 1fr; gap: 26px; flex: 1; min-height: 0; }
+  .side > table, .side > .card { align-self: start; }
+  .card { border: 1px solid #dfe4ec; border-radius: 12px; padding: 16px 18px; background: #f7f9fc; }
+  .card.teal { background: #e8f7f2; border-color: #bfe8db; }
+  .card.navy { background: #0f1b2d; color: #fff; border-color: #0f1b2d; }
+  .big { font-size: 34px; font-weight: 700; color: #0e8f73; line-height: 1.1; }
+  .muted { color: #5d6b80; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; font-size: 14px; background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13.5px; background: #0f1b2d; color: #d7f5ea; padding: 14px 16px; border-radius: 10px; margin: 0; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; }
+  th { text-align: left; background: #0f1b2d; color: #fff; font-weight: 600; padding: 8px 10px; font-size: 15px; }
+  td { border-bottom: 1px solid #e3e8ef; padding: 7px 10px; font-size: 15px; vertical-align: top; }
+  .shot { margin: 0; display: flex; flex-direction: column; min-height: 0; height: 100%; }
+  .shot .frame { flex: 1; min-height: 0; border: 1px solid #cfd6e1; border-radius: 10px; overflow: hidden; background: #f3f5f9;
+                 display: flex; align-items: center; justify-content: center; }
+  .shot img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .shot .ph { text-align: center; color: #8a95a8; padding: 20px; border: 2px dashed #c3cbd8; border-radius: 10px; margin: 14px; flex: 1; align-self: stretch;
+              display: flex; flex-direction: column; justify-content: center; }
+  .shot .ph b { color: #0f1b2d; font-family: Consolas, monospace; font-size: 15px; }
+  .shot figcaption { font-size: 13.5px; color: #4a586d; margin-top: 7px; }
+  .pill { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #e8f7f2; color: #0b6e58; margin-right: 6px; }
+  .pill.h { background: #fdf0d8; color: #8a5a06; }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin: 6px 0 18px; }
+  .lane { flex: 1; border-radius: 10px; padding: 11px 10px; text-align: center; font-weight: 600; font-size: 15px; border: 1px solid #dfe4ec; background: #f7f9fc; }
+  .lane small { display: block; font-weight: 400; color: #5d6b80; font-size: 12.5px; margin-top: 3px; }
+  .lane.a { background: #ece9fd; border-color: #cfc9f6; }
+  .lane.hu { background: #fdf0d8; border-color: #f3d9a6; }
+  .arrow { align-self: center; color: #9aa6b8; font-size: 20px; }
+  .timeline li { font-size: 14px; margin-bottom: 3px; }
+  /* title slide */
+  .title { background: #0f1b2d; color: #fff; justify-content: center; }
+  .title .bar { background: #2bd4a4; }
+  .title h1 { font-size: 58px; }
+  .title .sub { font-size: 22px; color: #bcd0e6; max-width: 9in; line-height: 1.45; }
+  .title .meta { margin-top: 36px; font-size: 16px; color: #8fa6c2; line-height: 1.7; }
+  .title .meta b { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Title -->
+<section class="slide title">
+  <div class="bar"></div>
+  <div class="kicker" style="color:#2bd4a4">idiaz.io internship assignment</div>
+  <h1>An agent project board<br>on Obsidian + Hermes</h1>
+  <div class="sub">One shared board. Two Hermes agents, a builder and a reviewer, take a real task from rough spec to a reviewed pull request, and a human gives the final sign-off. Built only with free tools, total cost $0.</div>
+  <div class="meta"><b>Muhammad Umar Farooq</b> · BSc Computer Engineering, GIKI<br>
+    13 December 2026 · Repo: <span data-k="repo_url"></span></div>
+</section>
+
+<!-- 2 · What I built -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Summary</div>
+  <h2>What I built</h2>
+  <div class="grid4" style="margin-bottom:22px">
+    <div class="card teal"><div class="big">1</div><h3>Obsidian board</h3><p class="muted">Kanban with 8 lanes. Each task is a markdown note, and its <code>status</code> field decides its lane.</p></div>
+    <div class="card teal"><div class="big">2</div><h3>Hermes agents</h3><p class="muted"><b>builder</b> plans, codes and opens the PR. <b>reviewer</b> checks the diff and runs the tests.</p></div>
+    <div class="card teal"><div class="big">1</div><h3>Real task, end to end</h3><p class="muted">TASK-001 went To do → Planning → Building → AI review → Human review → Done.</p></div>
+    <div class="card teal"><div class="big">$0</div><h3>Free tools only</h3><p class="muted">Hermes (MIT), OpenRouter free models, Obsidian, GitHub, Python stdlib.</p></div>
+  </div>
+  <div class="card">
+    <h3>How the brief's points are met</h3>
+    <ul>
+      <li><b>It works:</b> the agents write the plan, code, PR and review themselves. Every hand-off happens through the task note and GitHub, so nothing is copy-pasted between apps.</li>
+      <li><b>Clear agent roles:</b> each agent is its own Hermes profile with its own SOUL.md, its own prompts and a fixed set of results it can report.</li>
+      <li><b>Visible hand-offs:</b> every agent run is logged in the note's Activity log and saved as a transcript in the vault.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>2</span></div>
+</section>
+
+<!-- 3 · Architecture -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Architecture</div>
+  <h2>How everything is connected</h2>
+  <div class="flow">
+    <div class="lane hu">To do<small>human writes spec</small></div><div class="arrow">→</div>
+    <div class="lane a">Planning<small>builder</small></div><div class="arrow">→</div>
+    <div class="lane a">Building<small>builder → PR</small></div><div class="arrow">→</div>
+    <div class="lane a">AI review<small>reviewer</small></div><div class="arrow">→</div>
+    <div class="lane hu">Human review<small>human merges</small></div><div class="arrow">→</div>
+    <div class="lane">Done<small>auto on merge</small></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Obsidian vault = the board</h3><ul>
+      <li><code>Tasks/*.md</code> are the source of truth</li>
+      <li><code>Board.md</code> is generated for the Kanban plugin</li>
+      <li><code>Runs/</code> holds a transcript of every agent run</li></ul></div>
+    <div class="card"><h3>Dispatcher (Python, stdlib)</h3><ul>
+      <li>Polls the board every 20 s</li>
+      <li>Runs <code>hermes -p &lt;profile&gt; chat -Q -q</code></li>
+      <li>Reads the agent's final <code>RESULT:</code> line and moves the card</li></ul></div>
+    <div class="card"><h3>Hermes harness</h3><ul>
+      <li>Two profiles: <code>builder</code>, <code>reviewer</code></li>
+      <li>Free model via OpenRouter</li>
+      <li>Tools: file, terminal, <code>git</code>, <code>gh</code>, bundled <code>obsidian</code> skill</li></ul></div>
+  </div>
+  <p class="muted" style="margin-top:16px">Design choice: the dispatcher only owns the state machine. The agents do the work and write it into the note, which keeps the flow predictable even with small free models.</p>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>3</span></div>
+</section>
+
+<!-- 4 · Board -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">The board</div>
+  <h2>Board and vault layout</h2>
+  <div class="side">
+    <figure class="shot" data-src="screenshots/01-board-overview.png" data-hint="Obsidian: Board.md as a Kanban, TASK-001 in To do"><figcaption>Board.md in Obsidian (Kanban plugin)</figcaption></figure>
+    <div>
+      <table>
+        <tr><th>Lane</th><th>Owner</th></tr>
+        <tr><td>To do</td><td>Human</td></tr>
+        <tr><td>Planning</td><td>builder</td></tr>
+        <tr><td>Needs input</td><td>Human answers questions</td></tr>
+        <tr><td>Building</td><td>builder</td></tr>
+        <tr><td>AI review</td><td>reviewer</td></tr>
+        <tr><td>Human review</td><td>Human</td></tr>
+        <tr><td>Done / Blocked</td><td>—</td></tr>
+      </table>
+      <p style="margin-top:12px"><code>Tasks/</code> · <code>Agents/</code> · <code>Runs/</code> · <code>Templates/</code> · <code>Home.md</code></p>
+      <p class="muted">Humans can drag cards for the human moves only. A drag into an agent's lane is reverted automatically.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>4</span></div>
+</section>
+
+<!-- 5 · Task note -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">The board</div>
+  <h2>One task note, shared by humans and agents</h2>
+  <div class="side">
+    <figure class="shot" data-src="screenshots/02-task-note-spec.png" data-hint="TASK-001 note open, showing frontmatter and Spec"><figcaption>TASK-001 · the rough spec written by the human</figcaption></figure>
+    <div>
+      <table>
+        <tr><th>Section</th><th>Written by</th></tr>
+        <tr><td>Frontmatter (status, assignee, PR)</td><td>Dispatcher</td></tr>
+        <tr><td>Spec</td><td>Human</td></tr>
+        <tr><td>Plan · Open questions</td><td>builder</td></tr>
+        <tr><td>Answers</td><td>Human</td></tr>
+        <tr><td>Build notes</td><td>builder</td></tr>
+        <tr><td>Review</td><td>reviewer</td></tr>
+        <tr><td>Activity log</td><td>Dispatcher</td></tr>
+      </table>
+      <p class="muted" style="margin-top:12px">The note works like the keynote's task thread: context lives in one place, and each agent reads what the previous one wrote.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>5</span></div>
+</section>
+
+<!-- 6 · Agents -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">The agents</div>
+  <h2>Two agents, two distinct jobs</h2>
+  <div class="grid2" style="flex:0 0 auto">
+    <div class="card"><h3>Agent 1 · builder <span class="pill">Planning</span><span class="pill">Building</span></h3><ul>
+      <li>Reads the spec and code, writes a plan and any blocking questions</li>
+      <li>Codes in its own git worktree <code>.worktrees/TASK-001</code></li>
+      <li>Runs the tests, commits, pushes, opens a PR with <code>gh pr create</code></li>
+      <li>Reports <code>PLANNED</code> · <code>QUESTIONS</code> · <code>PR_OPENED &lt;url&gt;</code> · <code>FAILED</code></li></ul></div>
+    <div class="card"><h3>Agent 2 · reviewer <span class="pill">AI review</span></h3><ul>
+      <li>Reads the spec, plan and build notes</li>
+      <li>Reads the diff (<code>gh pr diff</code>) and runs the tests itself</li>
+      <li>Comments on the PR and writes the review into the note</li>
+      <li>Reports <code>APPROVE</code> or <code>CHANGES</code>. Changes go back to the builder, with a maximum of 2 rounds</li></ul></div>
+  </div>
+  <h3 style="margin-top:20px">How each agent connects through Hermes</h3>
+  <pre>hermes profile create builder --clone      # separate HERMES_HOME: own SOUL.md, memory, sessions
+hermes -p builder  --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/build.md with task values)"
+hermes -p reviewer --yolo chat -Q --max-turns 40 -s obsidian -q "$(prompts/review.md with task values)"</pre>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>6</span></div>
+</section>
+
+<!-- 7 · Journey: To do + Planning -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Task journey · TASK-001 "Add reading stats to textkit"</div>
+  <h2>1 · To do → 2 · Planning</h2>
+  <div class="grid2">
+    <figure class="shot" data-src="screenshots/03-planning.png" data-hint="Board: TASK-001 in Planning with '⏳ builder working'"><figcaption>The dispatcher assigns the card to @builder and starts the plan step</figcaption></figure>
+    <figure class="shot" data-src="screenshots/04-plan-written.png" data-hint="TASK-001 note: Plan + Open questions filled by builder"><figcaption>The builder writes the plan and open questions straight into the note</figcaption></figure>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>7</span></div>
+</section>
+
+<!-- 8 · Journey: Building -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Task journey · TASK-001</div>
+  <h2>3 · Building → pull request</h2>
+  <div class="grid2">
+    <figure class="shot" data-src="screenshots/05-building.png" data-hint="Board: TASK-001 in Building (builder working)"><figcaption>The builder codes in an isolated git worktree and runs the unit tests</figcaption></figure>
+    <figure class="shot" data-src="screenshots/06-github-pr.png" data-hint="GitHub: the PR the builder opened (Files changed tab)"><figcaption>The PR opened by the agent: <span data-k="pr_url"></span></figcaption></figure>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>8</span></div>
+</section>
+
+<!-- 9 · Journey: AI review -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Task journey · TASK-001</div>
+  <h2>4 · AI review by a second agent</h2>
+  <div class="grid2">
+    <figure class="shot" data-src="screenshots/07-ai-review.png" data-hint="Board: TASK-001 in AI review (reviewer working)"><figcaption>The card moves to the reviewer with no human step in between</figcaption></figure>
+    <figure class="shot" data-src="screenshots/08-review-comment.png" data-hint="Reviewer's comment on the GitHub PR (or the Review section in the note)"><figcaption>Reviewer verdict: <b data-k="review_verdict"></b> · review rounds: <span data-k="review_rounds"></span></figcaption></figure>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>9</span></div>
+</section>
+
+<!-- 10 · Journey: Human review + Done -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Task journey · TASK-001</div>
+  <h2>5 · Human review → 6 · Done</h2>
+  <div class="grid2">
+    <figure class="shot" data-src="screenshots/09-human-review.png" data-hint="Board: TASK-001 in Human review, PR link on the card"><figcaption>Ready for a human: plan, build notes, review and PR are all in one note</figcaption></figure>
+    <figure class="shot" data-src="screenshots/10-done.png" data-hint="Board: TASK-001 in Done after merging the PR"><figcaption>After the PR is merged, the dispatcher sees it on GitHub and moves the card to Done</figcaption></figure>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>10</span></div>
+</section>
+
+<!-- 11 · Monitoring -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Monitoring</div>
+  <h2>Every step is logged and traceable</h2>
+  <div class="side">
+    <figure class="shot" data-src="screenshots/11-run-transcript.png" data-hint="Obsidian: a transcript note from vault/Runs/TASK-001/"><figcaption>A run transcript in the vault: command, prompt, agent output, exit code, duration</figcaption></figure>
+    <div style="min-height:0;overflow:hidden">
+      <h3>TASK-001 activity log</h3>
+      <ul class="timeline" data-list="timeline"></ul>
+      <p class="muted" style="font-size:14px">Agent runs: <span data-k="runs"></span> · total agent time: <span data-k="agent_minutes"></span> min</p>
+    </div>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>11</span></div>
+</section>
+
+<!-- 12 · Creative -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Extras</div>
+  <h2>What I added beyond the brief</h2>
+  <div class="grid3">
+    <div class="card"><h3>Live card status</h3><p>While an agent works, its card shows <code>⏳ builder working</code>, the PR link and the review round. You can follow the board live.</p></div>
+    <div class="card"><h3>Two-way board</h3><p>Humans can drag cards in Obsidian for human moves (answer questions, approve, reject). Drags into agent lanes are reverted, so the flow stays consistent.</p></div>
+    <div class="card"><h3>Needs-input lane</h3><p>When the builder has blocking questions, the task waits in its own lane. Answers go in the same note, as in the keynote's task thread.</p></div>
+    <div class="card"><h3>Review loop with a limit</h3><p>If the reviewer asks for changes, the task goes back to the builder. After 2 rounds it goes to Blocked for a human, so it can't loop forever.</p></div>
+    <div class="card"><h3>Git worktree per task</h3><p>Each task gets its own checkout, so agents never touch the main branch or the vault while coding.</p></div>
+    <div class="card"><h3>Mock mode</h3><p><code>dispatch.py --mock</code> runs the whole flow with a fake agent: zero model calls, which protects the free-tier quota.</p></div>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>12</span></div>
+</section>
+
+<!-- 13 · Cost & tools -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Cost and tools</div>
+  <h2>Total cost: $0</h2>
+  <div class="side" style="grid-template-columns:1.2fr 1fr">
+    <table>
+      <tr><th>Tool</th><th>Used for</th><th>Cost</th></tr>
+      <tr><td>Hermes Agent (Nous Research, MIT)</td><td>Agent harness, two profiles</td><td>$0</td></tr>
+      <tr><td>OpenRouter free models</td><td>LLM inference for both agents</td><td>$0</td></tr>
+      <tr><td>Obsidian + Kanban plugin</td><td>The board and task notes</td><td>$0</td></tr>
+      <tr><td>Git, GitHub, GitHub CLI</td><td>Branches, PRs, review comments</td><td>$0</td></tr>
+      <tr><td>Python 3 standard library</td><td>Dispatcher, board sync, demo app</td><td>$0</td></tr>
+      <tr><td>WSL2 (Ubuntu) on Windows 11</td><td>Runtime</td><td>$0</td></tr>
+    </table>
+    <div class="card"><h3>Limits I designed around</h3><ul>
+      <li>The OpenRouter free tier caps daily requests, so I kept the task small, capped each run at 40 turns and used mock mode for testing.</li>
+      <li>Small free models drift, so each prompt names the exact note section to fill and the exact <code>RESULT:</code> tokens to return.</li>
+      <li>If an agent forgets to open the PR, the dispatcher opens it from the agent's commit.</li></ul></div>
+  </div>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>13</span></div>
+</section>
+
+<!-- 14 · Run it -->
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">Repo</div>
+  <h2>Run it yourself</h2>
+  <div class="grid2" style="flex:0 0 auto">
+    <pre>git clone <span data-k="repo_url"></span>
+cd agent-board
+bash scripts/setup_wsl.sh            # git, gh, python3, Hermes
+hermes config set OPENROUTER_API_KEY sk-or-...
+hermes model                          # pick a :free model
+bash scripts/install_profiles.sh      # builder + reviewer
+bash scripts/doctor.sh                # checks everything
+python3 scripts/dispatch.py           # start the board</pre>
+    <div class="card"><h3>What I would add next</h3><ul>
+      <li>A specialist "user-feedback" agent that the builder can tag in from the Needs-input lane</li>
+      <li>Run several builders in parallel on separate tasks, each in its own worktree</li>
+      <li>Publish the vault with Quartz on GitHub Pages for a read-only live board</li>
+      <li>Per-agent model routing: a bigger free model for building, a fast one for review</li></ul></div>
+  </div>
+  <p class="muted" style="margin-top:18px">Full setup steps, troubleshooting and architecture notes are in the README.</p>
+  <div class="foot"><span>Agent project board · Umar Farooq</span><span>14</span></div>
+</section>
+
+<script>
+(function () {
+  var D = window.DECK || {};
+  var defaults = { repo_url: "github.com/&lt;you&gt;/agent-board", pr_url: "(PR link)", review_verdict: "(verdict)",
+                   review_rounds: "–", runs: "–", agent_minutes: "–", timeline: [] };
+  function val(k) { return (D[k] !== undefined && D[k] !== "") ? D[k] : defaults[k]; }
+  document.querySelectorAll("[data-k]").forEach(function (el) { el.innerHTML = val(el.getAttribute("data-k")); });
+  document.querySelectorAll("[data-list]").forEach(function (ul) {
+    var items = val(ul.getAttribute("data-list"));
+    if (!items.length) { ul.innerHTML = "<li class='muted'>Run <code>python3 scripts/prepare_deck.py</code> after the task finishes.</li>"; return; }
+    ul.innerHTML = items.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  });
+  document.querySelectorAll("figure.shot").forEach(function (fig) {
+    var frame = document.createElement("div"); frame.className = "frame";
+    var img = new Image();
+    img.onerror = function () {
+      frame.innerHTML = "<div class='ph'>Screenshot goes here<br><br><b>docs/" + fig.dataset.src + "</b><br><br>" + fig.dataset.hint + "</div>";
+    };
+    img.src = fig.dataset.src;
+    frame.appendChild(img);
+    fig.insertBefore(frame, fig.firstChild);
+  });
+})();
+</script>
+</body>
+</html>
